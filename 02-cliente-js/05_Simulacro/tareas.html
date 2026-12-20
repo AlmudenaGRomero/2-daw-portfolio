@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <script src="sumulacro05.js" defer></script>
+    <title>Examen Práctico JS</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 20px auto; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f2f2f2; }
+        .controls { background: #eee; padding: 15px; border-radius: 5px; }
+        input, select, button { padding: 5px; margin: 5px; }
+    </style>
+</head>
+<body>
+
+    <h1>Gestor de Tareas Motivacional</h1>
+
+    <div class="controls">
+        <label>Tarea: <input type="text" id="txtTarea" placeholder="Ej: Estudiar JS"></label>
+        <label>Prioridad:
+            <select id="selPrioridad">
+                <option value="alta">Alta</option>
+                <option value="media">Media</option>
+                <option value="baja">Baja</option>
+            </select>
+        </label>
+        <button onclick="agregarTarea()">Nueva Tarea</button>
+    </div>
+
+    <table id="tablaTareas">
+        <thead>
+            <tr>
+                <th>Tarea</th>
+                <th>Prioridad</th>
+                <th>Mensaje del Sistema</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="cuerpoTabla">
+        </tbody>
+    </table>
+
+    <br>
+    <hr>
+    <h3>Acciones Globales</h3>
+    <button onclick="eliminarPorNumero()">Eliminar Tarea por Número de Fila</button>
+
+    <script>
+        // Escribe tu código aquí
+        // Recuerda: No puedes usar addEventListener, usa las funciones llamadas desde el HTML
+
+    </script>
+</body>
+</html>

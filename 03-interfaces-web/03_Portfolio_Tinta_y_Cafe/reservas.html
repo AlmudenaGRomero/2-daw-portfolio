@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Reserva tu mesa, ejemplar de biblioteca o plaza en talleres literarios en Tinta & Café.">
+  <title>Reservas - Tinta &amp; Café</title>
+
+  <!-- Tipografías corporativas: Allura (logo), Inter (interfaz) y Merriweather (títulos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Inter:wght@400;500;600;700&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+  <!-- Framework Utility-First Tailwind CSS cargado vía CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Configuración personalizada de Tailwind con la paleta otoñal y tipografías de Tinta & Café 
+  SE escriben las cariables de solores y tipografía a seguir  
+  -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'cafe-oscuro': '#2A1B12',
+            'verde-bosque': '#3D5A45',
+            'verde-hover': '#2E4534',
+            'crema-fondo': '#EDE7DC',
+            'crema-suave': '#F6F1E9',
+            'acento-otono': '#B85B28',
+            'gris-cabecera': '#5E5D5B',
+            'texto-principal': '#242220',
+            'texto-suave': '#5C564F',
+            'borde-calido': '#E3DACB',
+          },
+          fontFamily: {
+            'marca': ['Allura', 'cursive'],
+            'interfaz': ['Inter', 'sans-serif'],
+            'editorial': ['Merriweather', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+
+<!--
+Tiene su propio reseteo de automático, limpia margenes, listas y enlaces. 
+Solo se añade la foto de fondo, la nimacion de la raya verde para el menú
+y abajo en el body min-h... eso para empujar en fleex colum la imagen hacia el footer
+-->
+  <style>
+    body {
+      background: linear-gradient(rgba(42, 27, 18, 0.74), rgba(42, 27, 18, 0.80)),
+                  url('img/interior-local.jpg') no-repeat center center fixed;
+      background-size: cover;
+    }
+    .enlace-nav {
+      position: relative;
+      padding: 0.3rem 0;
+    }
+    .enlace-nav::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0%;
+      height: 0.15rem;
+      background-color: #3D5A45;
+      transition: width 0.2s ease;
+    }
+    .enlace-nav:hover::after {
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col font-interfaz text-texto-principal">
+
+  <!-- Franja superior de horario -->
+  <div class="bg-verde-bosque text-white text-center py-1.5 px-4 text-[0.8125rem]">
+    <p>Horario de otoño: Lun - Sáb 8:00 a 21:00 &nbsp;|&nbsp; <span class="font-bold text-[#E2DBD0]">● Abierto hoy</span></p>
+  </div>
+
+  <!-- 1. CABECERA A TODO ANCHO -->
+  <header class="bg-cafe-oscuro py-4 px-8">
+    <div class="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-4 lg:gap-0">
+      <h1 class="font-marca text-[3.85rem] font-normal leading-none tracking-[0.05rem] lg:justify-self-start">
+        <a href="index2.html" class="text-crema-fondo no-underline">Tinta &amp; Café</a>
+      </h1>
+
+      <nav aria-label="Navegación principal" class="lg:justify-self-center">
+        <ul class="flex flex-row justify-center gap-8 list-none m-0 p-0">
+          <li><a href="index2.html" class="enlace-nav text-crema-fondo hover:text-white font-bold text-[0.95rem] tracking-[0.03rem] transition-colors">Inicio</a></li>
+          <li><a href="carta.html" class="enlace-nav text-crema-fondo hover:text-white font-bold text-[0.95rem] tracking-[0.03rem] transition-colors">Carta</a></li>
+          <li><a href="index2.html#libros" class="enlace-nav text-crema-fondo hover:text-white font-bold text-[0.95rem] tracking-[0.03rem] transition-colors">Libros</a></li>
+          <li><a href="index2.html#eventos" class="enlace-nav text-crema-fondo hover:text-white font-bold text-[0.95rem] tracking-[0.03rem] transition-colors">Eventos</a></li>
+        </ul>
+      </nav>
+
+      <div class="lg:justify-self-end">
+        <a href="reservas.html" aria-current="page" class="inline-block bg-verde-bosque hover:bg-verde-hover text-white font-bold text-base tracking-[0.03rem] py-2.5 px-7 rounded-none ring-2 ring-crema-fondo transition-colors">
+          Reservas
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="border-0 h-[0.1875rem] bg-crema-fondo m-0">
+
+  <!-- 2. BANNER DE CABECERA DE PÁGINA -->
+  <section class="bg-transparent pt-14 pb-14 px-6 text-center">
+    <div class="max-w-4xl mx-auto">
+      <span class="inline-block bg-verde-bosque text-white text-xs font-bold tracking-[0.08rem] uppercase py-1 px-3.5 rounded-none">
+        Mesas · Biblioteca · Talleres
+      </span>
+      <h2 class="font-editorial text-crema-fondo text-3xl md:text-[2.75rem] font-bold mt-3 leading-tight">
+        Central de Reservas
+      </h2>
+    </div>
+  </section>
+
+  <!-- 3. CONTENEDOR EN 3 COLUMNAS -->
+  <main class="flex-grow pt-2 pb-28 px-6 sm:px-10 lg:px-14">
+    <div class="max-w-[92rem] mx-auto grid grid-cols-1 lg:grid-cols-[18rem_minmax(0,42rem)_18rem] xl:grid-cols-[19rem_minmax(0,44rem)_19rem] justify-between gap-8 items-center">
+
+      <!-- COLUMNA IZQUIERDA: 1. Biblioteca | 2. Espacio | 3. Agenda -->
+      <section aria-label="Tipo de reserva" class="flex flex-col gap-2.5">
+        
+        <!-- 1ª Tarjeta: Libro en sala (Biblioteca) -->
+        <button type="button" onclick="seleccionarModalidad('libro')" id="btn-libro"
+                class="tarjeta-modalidad text-left bg-crema-suave border-2 border-cafe-oscuro py-6 px-5 rounded-none transition-colors ring-2 ring-verde-bosque flex flex-col justify-center">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-verde-bosque text-white text-xs font-bold uppercase px-2.5 py-0.5 rounded-none">Biblioteca</span>
+            <span class="text-xs font-bold text-acento-otono">Fianza 5,00 €</span>
+          </div>
+          <h3 class="font-editorial text-base font-bold text-cafe-oscuro mb-1">Reserva de Libro en Sala</h3>
+          <p class="text-xs text-texto-suave leading-relaxed">Aparta un ejemplar de nuestras estanterías para leerlo durante tu visita.</p>
+        </button>
+
+        <!-- 2ª Tarjeta: Mesa o Espacio -->
+        <button type="button" onclick="seleccionarModalidad('mesa')" id="btn-mesa"
+                class="tarjeta-modalidad text-left bg-white border-2 border-cafe-oscuro py-6 px-5 rounded-none transition-colors hover:bg-crema-suave flex flex-col justify-center">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-cafe-oscuro text-crema-fondo text-xs font-bold uppercase px-2.5 py-0.5 rounded-none">Espacio</span>
+            <span class="text-xs font-bold text-verde-bosque">Sin coste</span>
+          </div>
+          <h3 class="font-editorial text-base font-bold text-cafe-oscuro mb-1">Mesa o Rincón de Lectura</h3>
+          <p class="text-xs text-texto-suave leading-relaxed">Asegura tu sillón junto a la ventana o mesa de trabajo tranquila.</p>
+        </button>
+
+        <!-- 3ª Tarjeta: Eventos y Talleres -->
+        <button type="button" onclick="seleccionarModalidad('evento')" id="btn-evento"
+                class="tarjeta-modalidad text-left bg-white border-2 border-cafe-oscuro py-6 px-5 rounded-none transition-colors hover:bg-crema-suave flex flex-col justify-center">
+          <div class="flex items-center justify-between mb-2">
+            <span class="bg-acento-otono text-white text-xs font-bold uppercase px-2.5 py-0.5 rounded-none">Agenda</span>
+            <span class="text-xs font-bold text-verde-bosque">Plazas limitadas</span>
+          </div>
+          <h3 class="font-editorial text-base font-bold text-cafe-oscuro mb-1">Eventos y Talleres</h3>
+          <p class="text-xs text-texto-suave leading-relaxed">Inscríbete en nuestros clubes de lectura, catas y encuentros literarios.</p>
+        </button>
+
+      </section>
+
+      <!-- COLUMNA CENTRAL: Formulario compacto con cabecera y botón sincronizados -->
+      <section class="bg-white border-2 border-cafe-oscuro rounded-none flex flex-col">
+        <header id="cabecera-formulario" class="bg-verde-bosque text-white border-b-2 border-cafe-oscuro py-3.5 px-7 flex flex-wrap justify-between items-center gap-2 transition-colors">
+          <h3 id="titulo-formulario" class="font-editorial text-lg font-bold">Reservar Ejemplar de Biblioteca</h3>
+          <span id="etiqueta-formulario" class="text-xs font-medium text-white/90">Fianza reembolsable de 5,00 € en sala</span>
+        </header>
+
+        <form action="#" method="post" class="py-6 px-7 flex-grow flex flex-col justify-between space-y-4">
+          <input type="hidden" id="tipo-reserva" name="tipo_reserva" value="libro">
+
+          <!-- Datos personales comunes -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="nombre" class="block text-sm font-bold text-cafe-oscuro mb-1">Nombre y apellidos *</label>
+              <input type="text" id="nombre" name="nombre" required placeholder="Ej. Clara Campoamor"
+                     class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+            </div>
+            <div>
+              <label for="email" class="block text-sm font-bold text-cafe-oscuro mb-1">Correo electrónico *</label>
+              <input type="email" id="email" name="email" required placeholder="clara@ejemplo.com"
+                     class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+            </div>
+          </div>
+
+          <!-- Campos comunes de fecha y franja -->
+          <div id="bloque-fecha-hora" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="fecha" class="block text-sm font-bold text-cafe-oscuro mb-1">Fecha de visita *</label>
+              <input type="date" id="fecha" name="fecha"
+                     class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+            </div>
+            <div>
+              <label for="hora" class="block text-sm font-bold text-cafe-oscuro mb-1">Franja horaria *</label>
+              <select id="hora" name="hora"
+                      class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+                <option value="09:00">Mañana tranquila (09:00 - 11:30)</option>
+                <option value="12:00">Media mañana (12:00 - 14:00)</option>
+                <option value="16:30">Tarde de lectura (16:30 - 18:30)</option>
+                <option value="19:00">Última hora (19:00 - 20:45)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- BLOQUE ESPECÍFICO 1: RESERVA DE LIBRO EN SALA (Visible por defecto al ser la primera tarjeta) -->
+          <div id="campos-libro" class="space-y-3.5 pt-3.5 border-t border-borde-calido">
+            <div>
+              <label for="libro-titulo" class="block text-sm font-bold text-cafe-oscuro mb-1">Ejemplar de nuestra biblioteca *</label>
+              <select id="libro-titulo" name="libro_titulo"
+                      class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+                <option value="sombra-viento">La sombra del viento — Carlos Ruiz Zafón (Disponible)</option>
+                <option value="rayuela">Rayuela — Julio Cortázar (Disponible)</option>
+                <option value="cien-anos">Cien años de soledad — Gabriel García Márquez (Disponible)</option>
+                <option value="kafka-orilla">Kafka en la orilla — Haruki Murakami (1 ejemplar)</option>
+                <option value="cuento-criada">El cuento de la criada — Margaret Atwood (Disponible)</option>
+              </select>
+            </div>
+
+            <div class="bg-crema-suave border-l-4 border-acento-otono p-3 text-xs text-cafe-oscuro">
+              <p class="font-bold mb-0.5">Depósito simbólico de préstamo en sala: 5,00 €</p>
+              <p class="text-texto-suave">Se abona en barra al recoger el ejemplar y se <strong>reembolsa íntegramente</strong> al devolver el libro antes de abandonar la cafetería.</p>
+            </div>
+          </div>
+
+          <!-- BLOQUE ESPECÍFICO 2: MESA O ESPACIO (Oculto por defecto, sin conflicto hidden+grid) -->
+          <div id="campos-mesa" class="hidden grid-cols-1 sm:grid-cols-2 gap-4 pt-3.5 border-t border-borde-calido">
+            <div>
+              <label for="personas" class="block text-sm font-bold text-cafe-oscuro mb-1">Número de personas</label>
+              <select id="personas" name="personas"
+                      class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+                <option value="1">1 persona (lectura individual)</option>
+                <option value="2">2 personas</option>
+                <option value="3-4">3 - 4 personas (mesa grande)</option>
+              </select>
+            </div>
+            <div>
+              <label for="zona" class="block text-sm font-bold text-cafe-oscuro mb-1">Preferencia de espacio</label>
+              <select id="zona" name="zona"
+                      class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+                <option value="sillon">Sillón Chesterfield junto a estantería</option>
+                <option value="ventana">Mesa luminosa junto a ventana</option>
+                <option value="trabajo">Mesa con enchufe para portátil</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- BLOQUE ESPECÍFICO 3: EVENTOS Y TALLERES (Oculto por defecto) -->
+          <div id="campos-evento" class="hidden space-y-3.5 pt-3.5 border-t border-borde-calido">
+            <div>
+              <label for="evento-seleccion" class="block text-sm font-bold text-cafe-oscuro mb-1">Selecciona encuentro o taller *</label>
+              <select id="evento-seleccion" name="evento_seleccion"
+                      class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+                <option value="club-lectura">Jueves 3 Dic · 19:00 — Club de Lectura: Novela Negra Nórdica (4 plazas)</option>
+                <option value="cata-cafe">Sábado 5 Dic · 11:00 — Cata de Cafés de Origen y Maridaje Dulce (6 plazas)</option>
+                <option value="taller-relato">Miércoles 9 Dic · 18:30 — Taller de Relato Breve con Café (3 plazas)</option>
+              </select>
+            </div>
+            <div>
+              <label for="plazas-evento" class="block text-sm font-bold text-cafe-oscuro mb-1">Número de plazas</label>
+              <select id="plazas-evento" name="plazas_evento"
+                      class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque">
+                <option value="1">1 plaza</option>
+                <option value="2">2 plazas</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Notas adicionales -->
+          <div>
+            <label for="notas" class="block text-sm font-bold text-cafe-oscuro mb-1">Notas o alergias (opcional)</label>
+            <textarea id="notas" name="notas" rows="2" placeholder="Indícanos si necesitas enchufe, silencio absoluto o tienes alguna alergia..."
+                      class="w-full border border-cafe-oscuro bg-white px-3 py-2 text-sm rounded-none focus:outline-none focus:ring-2 focus:ring-verde-bosque"></textarea>
+          </div>
+
+          <!-- Botón cuadrado sincronizado con el color del título del formulario -->
+          <div class="pt-1">
+            <button type="submit" id="btn-confirmar"
+                    class="w-full bg-verde-bosque hover:opacity-90 text-white font-bold text-sm tracking-wide uppercase py-3 px-8 rounded-none transition-all cursor-pointer">
+              Confirmar Reserva
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- COLUMNA DERECHA: Cuadro compacto sin huecos grandes entre los apartados -->
+      <aside class="bg-white border-2 border-cafe-oscuro rounded-none flex flex-col">
+        <header class="bg-gris-cabecera text-white border-b-2 border-cafe-oscuro py-4 px-5">
+          <h3 class="font-editorial text-lg font-bold">Cómo funcionan las reservas</h3>
+        </header>
+
+        <div class="p-6 space-y-4 text-xs leading-relaxed">
+          <div class="border-b border-borde-calido pb-4">
+            <h4 class="font-bold text-sm text-cafe-oscuro mb-1.5">1. Fianza simbólica de libros</h4>
+            <p class="text-texto-suave">Todos los libros son de lectura exclusiva en el local. La fianza de <strong>5,00 €</strong> garantiza que los ejemplares vuelvan a la estantería para el siguiente lector.</p>
+          </div>
+
+          <div class="border-b border-borde-calido pb-4">
+            <h4 class="font-bold text-sm text-cafe-oscuro mb-1.5">2. Mesas y lectura</h4>
+            <p class="text-texto-suave">Guardamos tu mesa durante <strong>15 minutos</strong> de cortesía. En la zona de sillones rogamos mantener tono de voz bajo.</p>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-sm text-cafe-oscuro mb-1.5">3. Talleres y clubes</h4>
+            <p class="text-texto-suave">La inscripción incluye una consumición de café o infusión de temporada. Puedes cancelar sin coste hasta 24 h antes.</p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- 4. FRANJA DE CITA LITERARIA COMPACTA -->
+  <section class="bg-white py-3 px-6 text-center border-t-2 border-cafe-oscuro">
+    <figure class="m-0">
+      <blockquote cite="https://es.wikipedia.org/wiki/Jorge_Luis_Borges" class="mb-0.5">
+        <p class="italic text-[0.9rem] leading-snug text-cafe-oscuro max-w-[75rem] mx-auto">
+          «Siempre imaginé que el Paraíso sería algún tipo de biblioteca.»
+        </p>
+      </blockquote>
+      <figcaption class="text-[0.78rem] font-bold text-verde-bosque tracking-[0.03rem]">
+        — Jorge Luis Borges
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- 5. FOOTER COMPACTO CON TODO INTEGRADO EN LA BANDA A TODO ANCHO -->
+  <footer class="bg-cafe-oscuro text-[#D6CEC2] py-3.5 text-[0.8125rem]">
+    <div class="w-full border-y border-crema-fondo/55 py-3 px-8">
+      <div class="max-w-[82rem] mx-auto grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center justify-items-center gap-2.5 lg:gap-0">
+        <address class="not-italic text-crema-fondo font-medium lg:justify-self-start">
+          Calle Literatura 12, Sevilla &nbsp;|&nbsp; Teléfono: 954 00 00 00
+        </address>
+
+        <div class="text-center lg:justify-self-center">
+          <p>
+            <a href="#" class="text-crema-fondo font-medium hover:underline">Aviso legal</a> &nbsp;-&nbsp;
+            <a href="#" class="text-crema-fondo font-medium hover:underline">Política de privacidad</a> &nbsp;-&nbsp;
+            <a href="#" class="text-crema-fondo font-medium hover:underline">Contacto</a>
+          </p>
+          <p class="text-[#B5ACA0] text-[0.75rem] mt-1"><strong>Tinta &amp; Café</strong> &copy; 2026. Todos los derechos reservados.</p>
+        </div>
+
+        <div class="flex items-center gap-4 lg:justify-self-end">
+          <a href="#" aria-label="Facebook" class="text-crema-fondo hover:text-white transition-transform hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="text-crema-fondo hover:text-white transition-transform hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Ubicación en Google" class="text-crema-fondo hover:text-white transition-transform hover:-translate-y-0.5">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script para alternar dinámicamente los campos, el color de la cabecera y el botón de confirmar -->
+  <script>
+    function seleccionarModalidad(tipo) {
+      document.getElementById('tipo-reserva').value = tipo;
+
+      const camposMesa = document.getElementById('campos-mesa');
+      const camposLibro = document.getElementById('campos-libro');
+      const camposEvento = document.getElementById('campos-evento');
+
+      // Ocultar todos los bloques específicos sin conflicto entre hidden y grid
+      camposMesa.classList.add('hidden');
+      camposMesa.classList.remove('grid');
+      camposLibro.classList.add('hidden');
+      camposEvento.classList.add('hidden');
+
+      // Quitar resaltado activo de las 3 tarjetas
+      const botones = document.querySelectorAll('.tarjeta-modalidad');
+      for (const boton of botones) {
+        boton.classList.remove('ring-2', 'ring-verde-bosque', 'bg-crema-suave');
+        boton.classList.add('bg-white');
+      }
+
+      // Activar la tarjeta elegida
+      const btnActivo = document.getElementById('btn-' + tipo);
+      btnActivo.classList.remove('bg-white');
+      btnActivo.classList.add('ring-2', 'ring-verde-bosque', 'bg-crema-suave');
+
+      const bloqueFecha = document.getElementById('bloque-fecha-hora');
+      const cabeceraForm = document.getElementById('cabecera-formulario');
+      const btnConfirmar = document.getElementById('btn-confirmar');
+      const titulo = document.getElementById('titulo-formulario');
+      const etiqueta = document.getElementById('etiqueta-formulario');
+
+      // Resetear colores de cabecera y botón
+      cabeceraForm.classList.remove('bg-cafe-oscuro', 'text-crema-fondo', 'bg-verde-bosque', 'bg-acento-otono', 'text-white');
+      btnConfirmar.classList.remove('bg-cafe-oscuro', 'text-crema-fondo', 'bg-verde-bosque', 'bg-acento-otono', 'text-white');
+      etiqueta.classList.remove('text-[#D6CEC2]', 'text-white/90');
+
+      if (tipo === 'libro') {
+        camposLibro.classList.remove('hidden');
+        bloqueFecha.classList.remove('hidden');
+        cabeceraForm.classList.add('bg-verde-bosque', 'text-white');
+        btnConfirmar.classList.add('bg-verde-bosque', 'text-white');
+        etiqueta.classList.add('text-white/90');
+        titulo.textContent = 'Reservar Ejemplar de Biblioteca';
+        etiqueta.textContent = 'Fianza reembolsable de 5,00 € en sala';
+      } else if (tipo === 'mesa') {
+        camposMesa.classList.remove('hidden');
+        camposMesa.classList.add('grid');
+        bloqueFecha.classList.remove('hidden');
+        cabeceraForm.classList.add('bg-cafe-oscuro', 'text-crema-fondo');
+        btnConfirmar.classList.add('bg-cafe-oscuro', 'text-crema-fondo');
+        etiqueta.classList.add('text-[#D6CEC2]');
+        titulo.textContent = 'Reservar Mesa o Rincón de Lectura';
+        etiqueta.textContent = 'Confirmación inmediata';
+      } else if (tipo === 'evento') {
+        camposEvento.classList.remove('hidden');
+        bloqueFecha.classList.add('hidden');
+        cabeceraForm.classList.add('bg-acento-otono', 'text-white');
+        btnConfirmar.classList.add('bg-acento-otono', 'text-white');
+        etiqueta.classList.add('text-white/90');
+        titulo.textContent = 'Inscripción en Evento o Taller';
+        etiqueta.textContent = 'Plazas limitadas · Incluye consumición';
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Gestión de Tareas</title>
+    <style>
+        /* Estilos básicos */
+        li {
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        button {
+            margin-left: 10px;
+            padding: 5px;
+        }
+
+        /* Estilo para tareas completadas */
+        .completed {
+            text-decoration: line-through;
+            color: grey;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Lista de Tareas</h1>
+
+    <form>
+        <input id="añadir" type="text" placeholder="Añadir tarea" required>
+        <button type="button" onclick="addTask()">Añadir</button>
+    </form>
+
+    <ul></ul>
+    <button onclick="clearCompletedTasks()">Eliminar tareas completadas</button>
+    <input id="eliminar" type="text" onmouseup="deleteTask()" placeholder="Tarea a eliminar..." required>
+    <script src="simulacro02.js"></script>
+</body>
+
+</html>

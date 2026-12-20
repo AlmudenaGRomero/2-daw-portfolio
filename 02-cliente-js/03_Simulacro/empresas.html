@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Examen FCT - Nodos y Clases</title>
+    <link rel="stylesheet" href="estilos.css">
+    <script src="simulacro03.js" defer></script>
+</head>
+<body>
+
+    <h1>Gestión FCT</h1>
+
+    <div class="panel">
+        <input type="text" id="txtEmpresa" placeholder="Nombre de la empresa...">
+        <select id="selSector">
+            <option value="web">Desarrollo Web</option>
+            <option value="ciber">Ciberseguridad</option>
+            <option value="sistemas">Sistemas / Redes</option>
+        </select>
+        <button class="btn-add" onclick=registrarEmpresa()>Registrar Empresa</button>
+    </div>
+
+    <div class="header-grid">
+        <div class="col-base">Empresa</div>
+        <div class="col-base">Sector</div>
+        <div class="col-ancha">Observación Automática</div>
+        <div class="col-base">Acciones</div>
+    </div>
+
+    <div id="lista-empresas">
+    </div>
+
+    <button class="btn-global" onclick="borrarPorIndice()">Borrar por Índice</button>
+    
+</body>
+</html>

@@ -1,0 +1,86 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    max-width: 1000px;
+    margin: 20px auto;
+    background-color: #f0f2f5;
+    color: #333;
+}
+
+h1 {
+    color: #2c3e50;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.panel {
+    background: #ffffff;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+input[type="text"], select {
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 0.95rem;
+}
+
+button {
+    cursor: pointer;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+}
+
+.btn-add { background-color: #27ae60; }
+.btn-edit { background-color: #f39c12; margin-right: 5px; font-size: 0.85em; }
+.btn-del { background-color: #c0392b; font-size: 0.85em; }
+.btn-filtro { background-color: #2980b9; }
+.btn-todos { background-color: #7f8c8d; }
+.btn-calc { background-color: #8e44ad; }
+.btn-global { background-color: #34495e; }
+
+.header-grid {
+    display: flex;
+    background-color: #34495e;
+    color: white;
+    font-weight: bold;
+    padding: 15px 10px;
+    border-radius: 8px 8px 0 0;
+    justify-content: space-between;
+}
+
+#lista-flota {
+    background-color: white;
+    border-radius: 0 0 8px 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    min-height: 50px;
+}
+
+.fila-vehiculo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 10px;
+    border-bottom: 1px solid #eee;
+    background-color: #fff;
+}
+
+.col-base {
+    flex: 1;
+    text-align: center;
+}
+
+.col-ancha {
+    flex: 2;
+    text-align: center;
+}

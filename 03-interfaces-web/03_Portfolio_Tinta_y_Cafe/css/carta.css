@@ -1,0 +1,449 @@
+@charset "UTF-8";
+/* ==========================================================================
+   HOJA DE ESTILOS DE CARTA (css/carta.css)
+   Personaliza Bootstrap 5.3 manteniendo la estética recta (border-radius: 0)
+   y la paleta otoñal de Tinta & Café definida en la portada.
+   ========================================================================== */
+
+:root {
+  --color-fondo: #EDE7DC;
+  --color-superficie: #FFFFFF;
+  --color-superficie-hover: #FAF7F2;
+  --color-crema-cebra: #EFE6D8;
+  --color-primario: #2A1B12;
+  --color-secundario: #3D5A45;
+  --color-secundario-hover: #2E4534;
+  --color-acento-otono: #B85B28;
+  --color-sin-gluten: #6B5B4B;
+  --color-texto: #242220;
+  --color-texto-suave: #5C564F;
+  --color-borde: #C9BFA9;
+  --color-borde-suave: #E3DACB;
+  --color-blanco: #FFFFFF;
+  --fuente-logo: 'Allura', cursive;
+  --fuente-interfaz: 'Inter', sans-serif;
+  --fuente-editorial: 'Merriweather', serif;
+
+  /* Sobreescritura de variables internas de Bootstrap 5.3 */
+  --bs-body-bg: var(--color-fondo);
+  --bs-body-color: var(--color-texto);
+  --bs-body-font-family: var(--fuente-interfaz);
+  --bs-border-radius: 0;
+}
+/*
+flex column y empuje hacia abajo el footer, imagen centrada y fija y una sola vez
+*/
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(rgba(42, 27, 18, 0.74), rgba(42, 27, 18, 0.80)),
+              url('../img/interior-local.jpg') no-repeat center center fixed;
+  background-size: cover;
+  color: var(--color-texto);
+  font-family: var(--fuente-interfaz);
+}
+
+/* ==========================================================================
+   1. CABECERA A TODO ANCHO
+   ========================================================================== */
+.franja-aviso {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  text-align: center;
+  padding: 0.35rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.indicador-abierto {
+  font-weight: 700;
+  color: #E2DBD0;
+}
+
+.header-principal {
+  background-color: var(--color-primario);
+  padding: 1.1rem 2rem;
+}
+
+.header-contenido {
+  max-width: 90rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 1.15rem;
+}
+
+.logo-marca {
+  font-family: var(--fuente-logo);
+  font-size: 3.85rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.05rem;
+}
+
+.logo-marca a {
+  color: var(--color-fondo);
+  text-decoration: none;
+}
+
+.menu-enlaces {
+  list-style: none;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.enlace {
+  text-decoration: none;
+  color: var(--color-fondo);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03rem;
+  position: relative;
+  padding: 0.3rem 0;
+  transition: color 0.2s ease;
+}
+
+.enlace::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0%;
+  height: 0.15rem;
+  background-color: var(--color-secundario);
+  transition: width 0.2s ease;
+}
+
+.enlace:hover::after,
+.enlace.activo::after {
+  width: 100%;
+}
+
+.enlace:hover,
+.enlace.activo {
+  color: var(--color-blanco);
+}
+
+.boton-reserva {
+  text-decoration: none;
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  padding: 0.65rem 1.75rem;
+  border-radius: 0;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.03rem;
+  display: inline-block;
+  transition: background-color 0.2s ease;
+}
+
+.boton-reserva:hover {
+  background-color: var(--color-secundario-hover);
+  color: var(--color-blanco);
+}
+
+@media (min-width: 56rem) {
+  .header-contenido {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+  }
+
+  .logo-marca {
+    justify-self: start;
+  }
+
+  .barra-navegacion {
+    justify-self: center;
+  }
+
+  .header-accion {
+    justify-self: end;
+  }
+}
+
+.linea-separacion-cabecera {
+  border: 0;
+  height: 0.1875rem;
+  background-color: var(--color-fondo);
+  margin: 0;
+  opacity: 1;
+}
+
+/* ==========================================================================
+   2. BANNER SUPERIOR DE LA CARTA
+   ========================================================================== */
+
+/*
+fondo de la cabecera en transparente para q se vea la img del fondo
+*/
+.cabecera-carta {
+  background: transparent;
+  padding: 2.85rem 1.5rem 1.25rem;
+}
+
+/*
+bloque verde de lo q ocupe la línea del texto, no se estire
+pon en mayusculas esta líena de texto 
+*/
+.etiqueta-superior {
+  display: inline-block;
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+  text-transform: uppercase;
+  padding: 0.3rem 0.85rem;
+}
+
+/*
+clamp: medida ffluida para la letra segun el tamaño de la página
+*/
+.titulo-pagina {
+  font-family: var(--fuente-editorial);
+  color: var(--color-fondo);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   3. BLOQUES RECTANGULARES ALARGADOS (TIPOGRAFÍA INTER + CEBREADO)
+   ========================================================================== */
+.zona-fondo-carta {
+  background: transparent;
+  padding-top: 1.5rem !important;
+}
+
+.contenedor-carta-lista {
+  width: 92%;
+  max-width: 72rem;
+}
+
+.bloque-carta-caja {
+  background-color: var(--color-superficie);
+  border: 0.125rem solid var(--color-primario);
+  border-radius: 0;
+}
+
+.cabecera-caja-carta {
+  border-bottom: 0.125rem solid var(--color-primario);
+  padding: 1rem 1.5rem;
+  font-family: var(--fuente-interfaz);
+}
+
+.cabecera-cafe {
+  background-color: var(--color-primario);
+  color: var(--color-fondo);
+}
+
+.cabecera-cafe .subtitulo-caja {
+  color: #D6CEC2;
+  font-weight: 500;
+}
+
+.cabecera-reposteria {
+  background-color: var(--color-acento-otono);
+  color: var(--color-blanco);
+}
+
+.cabecera-reposteria .subtitulo-caja {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.cabecera-te {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+}
+
+.cabecera-te .subtitulo-caja {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.cabecera-personaliza {
+  background-color: var(--color-sin-gluten);
+  color: var(--color-blanco);
+}
+
+.cabecera-personaliza .subtitulo-caja {
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.item-lista-carta {
+  border-color: var(--color-borde-suave);
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  font-family: var(--fuente-interfaz);
+  transition: background-color 0.2s ease;
+}
+/*
+efecto cebreado odd y even
+*/
+.item-lista-carta:nth-child(odd) {
+  background-color: var(--color-crema-cebra);
+}
+
+.item-lista-carta:nth-child(even) {
+  background-color: var(--color-superficie);
+}
+
+.item-lista-carta:hover {
+  background-color: #E5D9C6;
+}
+
+.item-lista-carta h4 {
+  color: var(--color-primario);
+}
+
+.precio-producto {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--color-secundario);
+  white-space: nowrap;
+}
+
+.badge-especialidad {
+  background-color: var(--color-primario);
+  color: var(--color-fondo);
+  font-weight: 600;
+}
+
+.badge-vegano {
+  background-color: var(--color-secundario);
+  color: var(--color-blanco);
+  font-weight: 600;
+}
+
+.badge-otono {
+  background-color: var(--color-acento-otono);
+  color: var(--color-blanco);
+  font-weight: 600;
+}
+
+.badge-sin-gluten {
+  background-color: var(--color-sin-gluten);
+  color: var(--color-blanco);
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   4. FRANJA DE CITA Y FOOTER ESTRECHO CON TODO INTEGRADO EN LA BANDA
+   ========================================================================== */
+.seccion-cita {
+  background-color: var(--color-superficie);
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+  border-top: 0.125rem solid var(--color-primario);
+}
+
+.seccion-cita blockquote p {
+  font-style: italic;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--color-primario);
+  max-width: 75rem;
+  margin: 0 auto;
+}
+
+.autor-cita {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-secundario);
+  letter-spacing: 0.03rem;
+  margin-top: 0.15rem;
+}
+
+.footer-principal {
+  background-color: var(--color-primario);
+  color: #D6CEC2;
+  padding: 0.85rem 0;
+  font-size: 0.8125rem;
+}
+
+.footer-banda-completa {
+  width: 100%;
+  border-top: 0.0625rem solid rgba(237, 231, 220, 0.55);
+  border-bottom: 0.0625rem solid rgba(237, 231, 220, 0.55);
+  padding: 0.75rem 2rem;
+}
+
+.footer-medio {
+  max-width: 82rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  justify-items: center;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.footer-contacto {
+  font-style: normal;
+  color: var(--color-fondo);
+  font-weight: 500;
+}
+
+.footer-centro-grupo {
+  text-align: center;
+}
+
+.enlaces-legales a {
+  color: var(--color-fondo);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.enlaces-legales a:hover {
+  text-decoration: underline;
+}
+
+.copyright {
+  color: #B5ACA0;
+  font-size: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.redes-sociales {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+}
+
+.icono-social {
+  color: var(--color-fondo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.icono-social:hover {
+  opacity: 0.75;
+  transform: translateY(-0.1rem);
+  color: var(--color-blanco);
+}
+
+@media (min-width: 56rem) {
+  .footer-medio {
+    grid-template-columns: 1fr auto 1fr;
+    gap: 0;
+  }
+
+  .footer-contacto {
+    justify-self: start;
+  }
+
+  .footer-centro-grupo {
+    justify-self: center;
+  }
+
+  .redes-sociales {
+    justify-self: end;
+  }
+}

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Viaje</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body onload=" cargarCiudades()">
+
+    <header>
+        <h1>Calculadora de Viaje</h1>
+    </header>
+
+    <main class="contenedor-principal">
+        <!-- Columna izquierda: catálogo de destinos -->
+        <section class="panel-destinos">
+            <h2>Destinos disponibles</h2>
+            <div id="lista-destinos" class="grid-destinos">
+                <!-- Aquí JS inyectará las tarjetas de cada provincia con su botón Añadir -->
+            </div>
+        </section>
+
+        <!-- Columna derecha: itinerario y totales -->
+        <aside class="panel-ruta">
+            <h2>Mi Itinerario</h2>
+            <ul id="lista-ruta" class="lista-ruta">
+                <!-- Aquí JS inyectará cada destino añadido con su botón Eliminar -->
+            </ul>
+
+            <div class="resumen-totales">
+                <p><strong>Total de días:</strong> <span id="total-dias">0</span></p>
+                <p><strong>Coste alojamiento:</strong> <span id="total-alojamiento">0.00</span> €</p>
+                <p><strong>Coste alimentación:</strong> <span id="total-alimentacion">0.00</span> €</p>
+                <hr>
+                <p class="coste-final"><strong>Coste total de la ruta:</strong> 
+                    <span id="total-general">0.00</span> €</p>
+            </div>
+        </aside>
+    </main>
+
+    <script src="puente.js" defer></script>
+</body>
+</html>

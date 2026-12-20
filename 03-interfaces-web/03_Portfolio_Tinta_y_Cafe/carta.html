@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carta de cafés de especialidad, tés y repostería artesanal en Tinta & Café.">
+  <title>Carta - Tinta &amp; Café</title>
+
+  <!-- Tipografías corporativas: Allura (logo), Inter (interfaz y tarjetas) y Merriweather (banner) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&amp;family=Inter:wght@400;500;600;700&amp;family=Merriweather:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+
+  <!-- Framework Bootstrap 5.3 cargado vía CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Hoja de estilos propia que adapta Bootstrap a la identidad recta y otoñal de Tinta & Café -->
+  <link rel="stylesheet" href="css/carta.css">
+</head>
+
+<body>
+
+  <!-- Franja superior de horario (idéntica a la portada) -->
+  <div class="franja-aviso">
+    <p class="mb-0">Horario de otoño: Lun - Sáb 8:00 a 21:00 &nbsp;|&nbsp; <span class="indicador-abierto">● Abierto hoy</span></p>
+  </div>
+
+  <!-- 1. CABECERA A TODO ANCHO -->
+  <header class="header-principal">
+    <div class="header-contenido">
+      <h1 class="logo-marca mb-0"><a href="index2.html">Tinta &amp; Café</a></h1>
+
+      <nav class="barra-navegacion" aria-label="Navegación principal">
+        <ul class="menu-enlaces mb-0 ps-0">
+          <li><a href="index2.html" class="enlace">Inicio</a></li>
+          <li><a href="carta.html" class="enlace activo">Carta</a></li>
+          <li><a href="index2.html#libros" class="enlace">Libros</a></li>
+          <li><a href="index2.html#eventos" class="enlace">Eventos</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-accion">
+        <a href="reservas.html" class="boton-reserva">Reservas</a>
+      </div>
+    </div>
+  </header>
+
+  <hr class="linea-separacion-cabecera">
+
+  <!-- 2. BANNER DE "NUESTRA CARTA DE TEMPORADA" A TODO ANCHO -->
+  <section class="cabecera-carta text-center">
+    <div class="container">
+      <span class="etiqueta-superior">Tostado semanal &amp; obrador propio</span>
+      <h2 class="titulo-pagina mt-2 mb-0">Nuestra Carta de Temporada</h2>
+    </div>
+  </section>
+
+  <!-- 3. CONTENEDOR CON FONDO QUE ENVUELVE LOS 4 BLOQUES RECTANGULARES APILADOS -->
+  <main class="zona-fondo-carta py-5 flex-grow-1">
+    <div class="container contenedor-carta-lista">
+
+      <!-- ================================================================
+           BLOQUE 1: CAFÉS DE ESPECIALIDAD (Cabecera marrón oscuro)
+           ================================================================ -->
+      <section id="cafes" class="bloque-carta-caja rounded-0 mb-4">
+        <header class="cabecera-caja-carta cabecera-cafe d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h3 class="h4 fw-bold mb-0">Cafés de Especialidad</h3>
+          <span class="small subtitulo-caja">100% Arábica de origen único</span>
+        </header>
+
+        <div class="list-group list-group-flush rounded-0">
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Espresso Etiopía Yirgacheffe</h4>
+                <span class="badge rounded-0 badge-especialidad">Especialidad</span>
+                <span class="badge rounded-0 badge-vegano">Vegano</span>
+              </div>
+              <p class="small text-muted mb-0">Extracción corta con notas florales de jazmín, bergamota y un final limpio y cítrico.</p>
+            </div>
+            <span class="precio-producto">2,20 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Flat White de la Casa</h4>
+                <span class="badge rounded-0 badge-especialidad">Más pedido</span>
+              </div>
+              <p class="small text-muted mb-0">Doble carga de espresso Colombia Huila con crema sedosa de leche fresca vaporizada.</p>
+            </div>
+            <span class="precio-producto">3,10 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Latte Especiado de Otoño</h4>
+                <span class="badge rounded-0 badge-otono">Temporada</span>
+              </div>
+              <p class="small text-muted mb-0">Espresso suave con reducción casera de calabaza asada, canela de Ceilán, nuez moscada y clavo.</p>
+            </div>
+            <span class="precio-producto">3,60 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Filtrado V60 Manual</h4>
+                <span class="badge rounded-0 badge-vegano">Vegano</span>
+              </div>
+              <p class="small text-muted mb-0">Preparado al momento en mesa para resaltar los matices dulces de cacao y frutos rojos.</p>
+            </div>
+            <span class="precio-producto">3,80 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Cappuccino Tradicional</h4>
+                <span class="badge rounded-0 badge-especialidad">Clásico</span>
+              </div>
+              <p class="small text-muted mb-0">Equilibrio exacto entre espresso intenso, leche templada y capa gruesa de espuma aterciopelada.</p>
+            </div>
+            <span class="precio-producto">2,90 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Cold Brew Macerado 18h</h4>
+                <span class="badge rounded-0 badge-vegano">Vegano</span>
+              </div>
+              <p class="small text-muted mb-0">Infusión en frío de baja acidez con notas achocolatadas, servido sobre hielo cristalino.</p>
+            </div>
+            <span class="precio-producto">3,40 €</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           BLOQUE 2: REPOSTERÍA ARTESANAL Y BOLLERÍA (Cabecera naranja otoño)
+           ================================================================ -->
+      <section id="reposteria" class="bloque-carta-caja rounded-0 mb-4">
+        <header class="cabecera-caja-carta cabecera-reposteria d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h3 class="h4 fw-bold mb-0">Repostería Artesanal y Bollería</h3>
+          <span class="small subtitulo-caja">Horneada cada mañana en nuestro obrador</span>
+        </header>
+
+        <div class="list-group list-group-flush rounded-0">
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Tarta de Queso al Horno</h4>
+                <span class="badge rounded-0 badge-especialidad">Más pedida</span>
+              </div>
+              <p class="small text-muted mb-0">Cremosa por dentro y ligeramente tostada por fuera, elaborada con queso crema y base crujiente de galleta.</p>
+            </div>
+            <span class="precio-producto">4,30 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Tarta de Manzana Asada y Canela</h4>
+                <span class="badge rounded-0 badge-otono">Temporada</span>
+              </div>
+              <p class="small text-muted mb-0">Manzana reineta caramelizada al horno sobre masa quebrada de mantequilla y toque de canela.</p>
+            </div>
+            <span class="precio-producto">4,10 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Roll de Canela y Cardamomo</h4>
+                <span class="badge rounded-0 badge-especialidad">Bollería</span>
+              </div>
+              <p class="small text-muted mb-0">Masa brioche tierna de fermentación lenta trenzada con mantequilla, azúcar moreno y cardamomo recién molido.</p>
+            </div>
+            <span class="precio-producto">3,30 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Tartaleta de Frutos del Bosque</h4>
+                <span class="badge rounded-0 badge-especialidad">Obrador</span>
+              </div>
+              <p class="small text-muted mb-0">Masa sablé crujiente de mantequilla, crema pastelera de vainilla Bourbon y arándanos frescos.</p>
+            </div>
+            <span class="precio-producto">4,20 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Bizcocho de Zanahoria y Nueces</h4>
+                <span class="badge rounded-0 badge-otono">Otoño</span>
+              </div>
+              <p class="small text-muted mb-0">Miga jugosa con especias cálidas, nueces tostadas y cobertura ligera de queso crema.</p>
+            </div>
+            <span class="precio-producto">3,90 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Brownie Intenso de Cacao 70%</h4>
+                <span class="badge rounded-0 badge-sin-gluten">Sin gluten</span>
+              </div>
+              <p class="small text-muted mb-0">Elaborado con harina de almendra marcona, chocolate negro belga y flor de sal.</p>
+            </div>
+            <span class="precio-producto">3,75 €</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           BLOQUE 3: TÉS EN HEBRA E INFUSIONES (Cabecera verde bosque)
+           ================================================================ -->
+      <section id="infusiones" class="bloque-carta-caja rounded-0 mb-4">
+        <header class="cabecera-caja-carta cabecera-te d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h3 class="h4 fw-bold mb-0">Tés en Hebra e Infusiones</h3>
+          <span class="small subtitulo-caja">Servidos en tetera individual</span>
+        </header>
+
+        <div class="list-group list-group-flush rounded-0">
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Earl Grey Imperial con Azahar</h4>
+                <span class="badge rounded-0 badge-especialidad">Clásico</span>
+              </div>
+              <p class="small text-muted mb-0">Té negro de Ceilán aromatizado con aceite natural de bergamota y pétalos.</p>
+            </div>
+            <span class="precio-producto">2,80 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Infusión Otoñal de Higo, Naranja y Jengibre</h4>
+                <span class="badge rounded-0 badge-otono">Temporada</span>
+                <span class="badge rounded-0 badge-vegano">Sin teína</span>
+              </div>
+              <p class="small text-muted mb-0">Mezcla aromática de higo dulce, piel de naranja confitada, raíz de jengibre y canela en rama.</p>
+            </div>
+            <span class="precio-producto">3,00 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Rooibos Bosque Encantado</h4>
+                <span class="badge rounded-0 badge-vegano">Sin teína</span>
+              </div>
+              <p class="small text-muted mb-0">Infusión sudafricana con trozos de manzana asada, almendra y canela dulce.</p>
+            </div>
+            <span class="precio-producto">2,90 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-3 item-lista-carta">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <h4 class="h6 fw-bold mb-0">Matcha Ceremonial Uji</h4>
+                <span class="badge rounded-0 badge-especialidad">Especialidad</span>
+              </div>
+              <p class="small text-muted mb-0">Batido tradicional con chasen de bambú, solo o con bebida vegetal.</p>
+            </div>
+            <span class="precio-producto">3,95 €</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           BLOQUE 4: PERSONALIZA TU TAZA (Cabecera gris topo)
+           ================================================================ -->
+      <section id="extras" class="bloque-carta-caja rounded-0 mb-0">
+        <header class="cabecera-caja-carta cabecera-personaliza d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <h3 class="h4 fw-bold mb-0">Personaliza tu Taza</h3>
+          <span class="small subtitulo-caja">Opciones y suplementos</span>
+        </header>
+
+        <div class="list-group list-group-flush rounded-0">
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-2 item-lista-carta">
+            <div>
+              <h4 class="h6 fw-bold mb-0">Bebida de Soja o Almendra</h4>
+              <p class="small text-muted mb-0">Ecológica de cultivo nacional, apta para cremar.</p>
+            </div>
+            <span class="precio-producto">+ 0,30 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-2 item-lista-carta">
+            <div>
+              <h4 class="h6 fw-bold mb-0">Carga Extra de Espresso</h4>
+              <p class="small text-muted mb-0">Para amantes del café intenso y con más cuerpo.</p>
+            </div>
+            <span class="precio-producto">+ 0,70 €</span>
+          </article>
+
+          <article class="list-group-item rounded-0 d-flex justify-content-between align-items-start gap-3 py-2 item-lista-carta">
+            <div>
+              <h4 class="h6 fw-bold mb-0">Sirope Natural Artesano</h4>
+              <p class="small text-muted mb-0">Vainilla Bourbon, avellana tostada o caramelo salado.</p>
+            </div>
+            <span class="precio-producto">+ 0,50 €</span>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 4. FRANJA DE FRASES A TODO ANCHO -->
+  <section class="seccion-cita">
+    <figure class="mb-0">
+      <blockquote cite="https://es.wikipedia.org/wiki/Groucho_Marx" class="mb-1">
+        <p class="mb-0">«Encuentro la televisión muy educativa. Cada vez que alguien la enciende, me retiro a otra habitación y leo un libro.»</p>
+      </blockquote>
+      <figcaption class="autor-cita">— Groucho Marx</figcaption>
+    </figure>
+  </section>
+
+  <!-- 5. FOOTER COMPACTO CON TODO INTEGRADO EN LA BANDA A TODO ANCHO -->
+  <footer class="footer-principal">
+    <div class="footer-banda-completa">
+      <div class="footer-medio">
+        <address class="footer-contacto mb-0">
+          Calle Literatura 12, Sevilla &nbsp;|&nbsp; Teléfono: 954 00 00 00
+        </address>
+
+        <div class="footer-centro-grupo">
+          <p class="enlaces-legales mb-0">
+            <a href="#">Aviso legal</a> &nbsp;-&nbsp;
+            <a href="#">Política de privacidad</a> &nbsp;-&nbsp;
+            <a href="#">Contacto</a>
+          </p>
+          <p class="copyright mb-0"><strong>Tinta &amp; Café</strong> &copy; 2026. Todos los derechos reservados.</p>
+        </div>
+
+        <div class="redes-sociales">
+          <a href="#" aria-label="Facebook" class="icono-social">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Instagram" class="icono-social">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+          </a>
+          <a href="#" aria-label="Ubicación en Google" class="icono-social">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 0 1 0-5 2.5 2.5 0 0 1 0 5z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

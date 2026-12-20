@@ -1,0 +1,151 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    background-color: #f4f6f8;
+    color: #333;
+    padding: 20px;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* Estructura de dos columnas (izquierda destinos, derecha ruta) */
+.contenedor-principal {
+    display: flex;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: flex-start;
+}
+
+.panel-destinos {
+    flex: 2;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.panel-ruta {
+    flex: 1;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+h2 {
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e0e4e8;
+    padding-bottom: 8px;
+}
+
+/* Cuadrícula de tarjetas a la izquierda */
+.grid-destinos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.tarjeta-destino {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+    background-color: #fafafa;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.tarjeta-destino img {
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+
+.tarjeta-destino h3 {
+    margin-bottom: 8px;
+    font-size: 1.1rem;
+}
+
+.tarjeta-destino p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+/* Botones */
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 4px;
+    padding: 8px 12px;
+    font-weight: bold;
+    transition: background-color 0.2s;
+}
+
+.btn-anadir {
+    background-color: #2e7d32;
+    color: white;
+    margin-top: 10px;
+    width: 100%;
+}
+
+.btn-anadir:hover {
+    background-color: #1b5e20;
+}
+
+.btn-eliminar {
+    background-color: #c62828;
+    color: white;
+    padding: 5px 10px;
+    font-size: 0.85rem;
+}
+
+.btn-eliminar:hover {
+    background-color: #8e0000;
+}
+
+/* Lista del itinerario a la derecha */
+.lista-ruta {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.item-ruta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.resumen-totales {
+    background-color: #eef3f7;
+    padding: 15px;
+    border-radius: 6px;
+}
+
+.resumen-totales p {
+    margin-bottom: 8px;
+}
+
+.resumen-totales hr {
+    margin: 10px 0;
+    border: 0;
+    border-top: 1px solid #ccc;
+}
+
+.coste-final {
+    font-size: 1.1rem;
+    color: #1a237e;
+}
